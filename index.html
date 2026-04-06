@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="ka">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ბრილიანტები — Flee The Facility</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&family=Noto+Serif+Georgian:wght@700;900&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --red: #ff1a1a;
+      --red-glow: #ff000088;
+      --cyan: #00ffee;
+      --cyan-glow: #00ffee55;
+      --purple: #a855f7;
+      --dark: #060810;
+      --card-bg: rgba(255, 255, 255, 0.04);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--dark);
+      color: #fff;
+      font-family: 'Rajdhani', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    #hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.28;
+      filter: saturate(1.6) brightness(0.7);
+      z-index: 0;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(6, 8, 16, 0.3) 0%, rgba(6, 8, 16, 0.0) 50%, rgba(6, 8, 16, 1) 100%);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.4em;
+      color: var(--cyan);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.3s forwards;
+    }
+
+    .hero-title {
+      font-family: 'Noto Serif Georgian', 'Orbitron', sans-serif;
+      font-size: clamp(3rem, 10vw, 8rem);
+      font-weight: 900;
+      line-height: 1.15;
+      padding-bottom: 0.15em;
+      background: linear-gradient(135deg, #fff 30%, var(--cyan) 70%, var(--red) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 40px var(--cyan-glow));
+      opacity: 0;
+      animation: fadeUp 0.8s 0.5s forwards;
+    }
+
+    .hero-sub {
+      font-size: 1.4rem;
+      color: rgba(255, 255, 255, 0.6);
+      margin-top: 1.2rem;
+      letter-spacing: 0.15em;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.7s forwards;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 1.2s forwards;
+    }
+
+    .scroll-hint span {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .scroll-arrow {
+      width: 22px;
+      height: 22px;
+      border-right: 2px solid var(--cyan);
+      border-bottom: 2px solid var(--cyan);
+      transform: rotate(45deg);
+      animation: bounce 1.4s infinite;
+    }
+
+    /* ── SECTION TITLE ── */
+    .section {
+      padding: 6rem 2rem;
+    }
+
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.4rem, 3vw, 2.2rem);
+      text-align: center;
+      margin-bottom: 4rem;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--cyan), var(--purple));
+      margin: 0.8rem auto 0;
+      border-radius: 99px;
+    }
+
+    /* ── BEAST SECTION ── */
+    #beast {
+      background: radial-gradient(ellipse at center, rgba(255, 20, 20, 0.08) 0%, transparent 70%);
+    }
+
+    .beast-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .beast-photo-wrap {
+      position: relative;
+    }
+
+    .beast-photo-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--red), transparent, var(--red));
+      z-index: 0;
+      animation: borderPulse 2s infinite;
+    }
+
+    .beast-photo {
+      width: 100%;
+      border-radius: 18px;
+      display: block;
+      position: relative;
+      z-index: 1;
+      filter: saturate(1.2) contrast(1.1);
+    }
+
+    .beast-badge {
+      position: absolute;
+      top: -18px;
+      right: -18px;
+      background: var(--red);
+      color: #fff;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      padding: 0.4rem 0.9rem;
+      border-radius: 99px;
+      z-index: 2;
+      box-shadow: 0 0 20px var(--red-glow);
+    }
+
+    .beast-name {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--red);
+      text-shadow: 0 0 30px var(--red-glow);
+    }
+
+    .beast-role {
+      font-size: 0.85rem;
+      letter-spacing: 0.3em;
+      color: rgba(255, 255, 255, 0.45);
+      margin: 0.3rem 0 1.5rem;
+    }
+
+    .stat-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .stat-item {
+      background: rgba(255, 26, 26, 0.08);
+      border: 1px solid rgba(255, 26, 26, 0.25);
+      border-radius: 10px;
+      padding: 0.7rem 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 1.05rem;
+      font-weight: 600;
+      transition: background 0.25s, transform 0.25s;
+    }
+
+    .stat-item:hover {
+      background: rgba(255, 26, 26, 0.18);
+      transform: translateX(6px);
+    }
+
+    .stat-icon {
+      font-size: 1.3rem;
+    }
+
+    /* ── RUNNERS GRID ── */
+    #runners {
+      background: radial-gradient(ellipse at center, rgba(0, 255, 238, 0.05) 0%, transparent 70%);
+    }
+
+    .runners-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .runner-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      transition: transform 0.35s, box-shadow 0.35s;
+      cursor: default;
+    }
+
+    .runner-card:hover {
+      transform: translateY(-10px) scale(1.02);
+    }
+
+    .runner-card.cyan-card:hover {
+      box-shadow: 0 20px 60px rgba(0, 255, 238, 0.2);
+    }
+
+    .runner-card.purple-card:hover {
+      box-shadow: 0 20px 60px rgba(168, 85, 247, 0.2);
+    }
+
+    .runner-card.orange-card:hover {
+      box-shadow: 0 20px 60px rgba(255, 160, 0, 0.2);
+    }
+
+    .runner-card .card-top {
+      position: relative;
+      height: 240px;
+      overflow: hidden;
+    }
+
+    .runner-card .card-top img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      transition: transform 0.5s;
+      filter: saturate(1.15);
+    }
+
+    .runner-card .card-top img.pos-center {
+      object-position: center;
+    }
+
+    .runner-card .card-top img.pos-middle {
+      object-position: center 30%;
+    }
+
+    .runner-card:hover .card-top img {
+      transform: scale(1.08);
+    }
+
+    .card-accent {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 60%;
+      background: linear-gradient(to top, var(--card-bg), transparent);
+    }
+
+    .card-body {
+      padding: 1.4rem 1.4rem 1.6rem;
+    }
+
+    .card-name {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .cyan-card .card-name {
+      color: var(--cyan);
+      text-shadow: 0 0 15px var(--cyan-glow);
+    }
+
+    .purple-card .card-name {
+      color: var(--purple);
+      text-shadow: 0 0 15px #a855f755;
+    }
+
+    .orange-card .card-name {
+      color: #ffaa00;
+      text-shadow: 0 0 15px #ffaa0055;
+    }
+
+    .card-role {
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      color: rgba(255, 255, 255, 0.4);
+      margin-bottom: 1rem;
+    }
+
+    .trait-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.3rem 0.75rem;
+      border-radius: 99px;
+      letter-spacing: 0.05em;
+    }
+
+    .cyan-card .tag {
+      background: rgba(0, 255, 238, 0.12);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 255, 238, 0.3);
+    }
+
+    .purple-card .tag {
+      background: rgba(168, 85, 247, 0.12);
+      color: var(--purple);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+    }
+
+    .orange-card .tag {
+      background: rgba(255, 160, 0, 0.12);
+      color: #ffaa00;
+      border: 1px solid rgba(255, 160, 0, 0.3);
+    }
+
+    /* ── VIDEO SECTION ── */
+    #video-section {
+      padding: 5rem 2rem;
+      text-align: center;
+    }
+
+    .video-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 0 80px rgba(0, 255, 238, 0.1);
+      position: relative;
+    }
+
+    .video-wrap video {
+      width: 100%;
+      display: block;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 3rem 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      color: rgba(255, 255, 255, 0.3);
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+    }
+
+    footer span {
+      color: var(--cyan);
+    }
+
+    /* ── REVEAL ANIMATIONS ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-60px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(60px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal-right.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .delay-1 {
+      transition-delay: 0.1s !important;
+    }
+
+    .delay-2 {
+      transition-delay: 0.2s !important;
+    }
+
+    .delay-3 {
+      transition-delay: 0.35s !important;
+    }
+
+    /* ── PARTICLES ── */
+    #particles-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.35;
+    }
+
+    /* ── HAMMERS CANVAS ── */
+    #hammers-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.8;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    /* ── KEYFRAMES ── */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes bounce {
+
+      0%,
+      100% {
+        transform: rotate(45deg) translateY(0);
+      }
+
+      50% {
+        transform: rotate(45deg) translateY(6px);
+      }
+    }
+
+    @keyframes borderPulse {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.5;
+      }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .beast-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .runners-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .runners-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ── INSTAGRAM LINK ── */
+    .insta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1.2rem;
+      padding: 0.5rem 1.1rem;
+      border-radius: 99px;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      transition: background 0.25s, border-color 0.25s, transform 0.2s, box-shadow 0.25s;
+    }
+
+    .insta-link:hover {
+      background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+      border-color: transparent;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(220, 39, 67, 0.4);
+    }
+
+    .insta-link svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* ── SCAN LINE OVERLAY ── */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 0, 0, 0.03) 2px, rgba(0, 0, 0, 0.03) 4px);
+      z-index: 9999;
+    }
+
+    /* ── GLITCH TITLE ── */
+    .glitch-letter {
+      position: relative;
+      display: inline-block;
+      color: transparent;
+      background: linear-gradient(135deg, #fff 30%, var(--cyan) 70%, var(--red) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      padding-bottom: 0.2em;
+      line-height: 1.2;
+    }
+
+    .glitch-letter::before,
+    .glitch-letter::after {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #fff 30%, var(--cyan) 70%, var(--red) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .glitch-letter::before {
+      animation: glitch1 var(--dur, 3s) var(--delay, 0s) infinite;
+      clip-path: polygon(0 20%, 100% 20%, 100% 40%, 0 40%);
+    }
+
+    .glitch-letter::after {
+      animation: glitch2 var(--dur, 3s) calc(var(--delay, 0s) + 0.1s) infinite;
+      clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%);
+    }
+
+    @keyframes glitch1 {
+
+      0%,
+      90%,
+      100% {
+        transform: translate(0);
+        opacity: 0;
+      }
+
+      92% {
+        transform: translate(-2px, 1px);
+        opacity: 0.5;
+      }
+
+      94% {
+        transform: translate(2px, -1px);
+        opacity: 0.5;
+      }
+    }
+
+    @keyframes glitch2 {
+
+      0%,
+      92%,
+      100% {
+        transform: translate(0);
+        opacity: 0;
+      }
+
+      94% {
+        transform: translate(2px, 2px);
+        opacity: 0.4;
+      }
+
+      96% {
+        transform: translate(-2px, -2px);
+        opacity: 0.4;
+      }
+    }
+
+    /* ── CUSTOM VIDEO PLAYER (FTF STYLE) ── */
+    .custom-player-container {
+      position: relative;
+      width: 100%;
+      border-radius: inherit;
+      overflow: hidden;
+      background: #000;
+      /* FTF Terminal glow */
+      box-shadow: inset 0 0 20px rgba(168, 85, 247, 0.3);
+    }
+
+    .custom-player-container video {
+      width: 100%;
+      display: block;
+      cursor: pointer;
+    }
+
+    /* ── FULLSCREEN FIX ── */
+    .custom-player-container:fullscreen,
+    .custom-player-container:-webkit-full-screen {
+      display: flex;
+      flex-direction: column;
+      background: #000;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    .custom-player-container:fullscreen video,
+    .custom-player-container:-webkit-full-screen video {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      object-fit: contain;
+    }
+
+    .custom-player-container:fullscreen .ftf-controls,
+    .custom-player-container:-webkit-full-screen .ftf-controls {
+      flex-shrink: 0;
+      transform: translateY(0) !important;
+      opacity: 1 !important;
+    }
+
+    .custom-player-container:fullscreen .center-play,
+    .custom-player-container:-webkit-full-screen .center-play {
+      top: 45%;
+    }
+
+    .ftf-controls {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(6, 8, 16, 0.9);
+      border-top: 2px solid var(--purple);
+      box-shadow: 0 -10px 30px rgba(168, 85, 247, 0.2);
+      padding: 0.8rem 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      transform: translateY(100%);
+      opacity: 0;
+      transition: transform 0.3s, opacity 0.3s;
+      font-family: 'Orbitron', monospace;
+    }
+
+    .custom-player-container:hover .ftf-controls,
+    .custom-player-container.paused .ftf-controls {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .ftf-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.2s, transform 0.2s, text-shadow 0.2s;
+    }
+
+    .ftf-btn:hover {
+      color: var(--purple);
+      transform: scale(1.1);
+      filter: drop-shadow(0 0 8px var(--purple));
+    }
+
+    .ftf-btn svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    /* Hacking Progress Bar */
+    .ftf-progress-wrap {
+      flex: 1;
+      height: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      border-radius: 2px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ftf-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: repeating-linear-gradient(-45deg,
+          var(--purple),
+          var(--purple) 10px,
+          #8224e3 10px,
+          #8224e3 20px);
+      box-shadow: 0 0 10px var(--purple);
+      transition: width 0.1s linear;
+    }
+
+    .ftf-time {
+      font-size: 0.75rem;
+      color: var(--purple);
+      text-shadow: 0 0 5px var(--purple);
+      min-width: 70px;
+      text-align: center;
+      letter-spacing: 0.05em;
+    }
+
+    /* Volume Slider */
+    .ftf-volume-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .ftf-volume {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 55px;
+      height: 4px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.15);
+      outline: none;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .ftf-volume::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--purple);
+      box-shadow: 0 0 6px var(--purple);
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .ftf-volume::-webkit-slider-thumb:hover {
+      transform: scale(1.3);
+    }
+
+    .ftf-volume::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--purple);
+      box-shadow: 0 0 6px var(--purple);
+      cursor: pointer;
+      border: none;
+    }
+
+    .center-play {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 80px;
+      height: 80px;
+      background: rgba(6, 8, 16, 0.8);
+      border: 3px solid var(--purple);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--purple);
+      cursor: pointer;
+      box-shadow: 0 0 30px rgba(168, 85, 247, 0.5), inset 0 0 20px rgba(168, 85, 247, 0.3);
+      transition: transform 0.2s, opacity 0.3s;
+      z-index: 10;
+    }
+
+    .center-play svg {
+      width: 36px;
+      height: 36px;
+      margin-left: 6px;
+    }
+
+    .center-play:hover {
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+
+    .custom-player-container.playing .center-play {
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(1.5);
+    }
+  </style>
+</head>
+
+<body>
+
+  <canvas id="particles-canvas"></canvas>
+  <canvas id="hammers-canvas"></canvas>
+
+  <!-- ══ HERO ══ -->
+  <section id="hero">
+    <video id="hero-video" src="images%20and%20videos/bichors123.mp4" autoplay muted loop playsinline></video>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">🎮 Flee The Facility</p>
+      <h1 class="hero-title">
+        <span class="glitch-letter" data-text="ბ" style="--delay: 0.1s; --dur: 3.1s;">ბ</span><span
+          class="glitch-letter" data-text="რ" style="--delay: 1.4s; --dur: 2.8s;">რ</span><span class="glitch-letter"
+          data-text="ი" style="--delay: 0.7s; --dur: 3.5s;">ი</span><span class="glitch-letter" data-text="ლ"
+          style="--delay: 1.9s; --dur: 2.9s;">ლ</span><span class="glitch-letter" data-text="ი"
+          style="--delay: 0.3s; --dur: 3.2s;">ი</span><span class="glitch-letter" data-text="ა"
+          style="--delay: 1.1s; --dur: 2.6s;">ა</span><span class="glitch-letter" data-text="ნ"
+          style="--delay: 0.5s; --dur: 3.4s;">ნ</span><span class="glitch-letter" data-text="ტ"
+          style="--delay: 1.7s; --dur: 3.0s;">ტ</span><span class="glitch-letter" data-text="ე"
+          style="--delay: 0.9s; --dur: 2.7s;">ე</span><span class="glitch-letter" data-text="ბ"
+          style="--delay: 0.2s; --dur: 3.3s;">ბ</span><span class="glitch-letter" data-text="ი"
+          style="--delay: 1.5s; --dur: 2.5s;">ი</span>
+      </h1>
+      <p class="hero-sub">ოთხი მეგობარი. ერთი თამაში. ბოლო გარბის.</p>
+    </div>
+    <div class="scroll-hint">
+      <span>SCROLL</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ══ BEAST ══ -->
+  <section id="beast" class="section">
+    <h2 class="section-title reveal">☠️ THE BEAST</h2>
+    <div class="beast-inner">
+      <div class="beast-photo-wrap reveal-left">
+        <div class="beast-badge">THE BEAST</div>
+        <img class="beast-photo" src="images%20and%20videos/buba..jpg" alt="Buba — The Beast" />
+      </div>
+      <div class="reveal-right">
+        <p class="beast-role">THE HUNT / BEAST ROLE</p>
+        <h3 class="beast-name">BUBA</h3>
+        <ul class="stat-list">
+          <li class="stat-item delay-1"><span class="stat-icon">💀</span> ნაბოზარი — ყველაფერს ნახულობს, ლოგიკური
+            ნადირობა</li>
+          <li class="stat-item delay-2"><span class="stat-icon">😈</span> პროჭი — ჩქარი, მიმართული, მოუხელთებელი</li>
+          <li class="stat-item delay-3"><span class="stat-icon">🔥</span> ნაგლი — ოთახს შედის ისე, რო ყლეზე კიდია ვინ
+            მეფობს შიგნით</li>
+          <li class="stat-item"><span class="stat-icon">⚔️</span> დაუნდობელი — ვერავინ გადარჩება</li>
+          <li class="stat-item"><span class="stat-icon">🕵️</span> სტრატეგია — შეთესლილივით მოძრაობს, და ყოლვეთვის და
+            lock ინებულია</li>
+        </ul>
+        <a class="insta-link" href="https://www.instagram.com/bubaberidze/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.334 3.608 1.308.975.975 1.246 2.242 1.308 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.334 2.633-1.308 3.608-.975.975-2.242 1.246-3.608 1.308-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.334-3.608-1.308-.975-.975-1.246-2.242-1.308-3.608C2.175 15.584 2.163 15.204 2.163 12s.012-3.584.07-4.85c.062-1.366.334-2.633 1.308-3.608.975-.975 2.242-1.246 3.608-1.308C8.416 2.175 8.796 2.163 12 2.163zm0-2.163C8.741 0 8.332.014 7.052.072 5.197.157 3.355.673 2.014 2.014.673 3.355.157 5.197.072 7.052.014 8.332 0 8.741 0 12c0 3.259.014 3.668.072 4.948.085 1.855.601 3.697 1.942 5.038 1.341 1.341 3.183 1.857 5.038 1.942C8.332 23.986 8.741 24 12 24s3.668-.014 4.948-.072c1.855-.085 3.697-.601 5.038-1.942 1.341-1.341 1.857-3.183 1.942-5.038.058-1.28.072-1.689.072-4.948 0-3.259-.014-3.668-.072-4.948-.085-1.855-.601-3.697-1.942-5.038C20.645.673 18.803.157 16.948.072 15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" />
+          </svg>
+          @bubaberidze
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ RUNNERS ══ -->
+  <section id="runners" class="section">
+    <h2 class="section-title reveal">🏃 THE RUNNERS</h2>
+    <div class="runners-grid">
+
+      <!-- DACHI -->
+      <div class="runner-card cyan-card reveal delay-1">
+        <div class="card-top">
+          <img src="images%20and%20videos/dachi..jpg" alt="Dachi" />
+          <div class="card-accent"></div>
+        </div>
+        <div class="card-body">
+          <h3 class="card-name">DACHI</h3>
+          <p class="card-role">SPEED RUNNER • VENT SPECIALIST</p>
+          <div class="trait-tags">
+            <span class="tag">⚡ Ultra Speed</span>
+            <span class="tag">💨 Vent Flash</span>
+            <span class="tag">🧠 Sharp Instinct</span>
+            <span class="tag">🏆 Elite Escape</span>
+          </div>
+          <p style="margin-top:1rem; color:rgba(255,255,255,0.55); font-size:0.95rem; line-height:1.6;">
+            Flee The Facility-ს ყველაზე სწრაფი runner. vent-ებში ელვასავით ძვრება. Qvatela-ს მთავარი მეტოქე.
+          </p>
+          <a class="insta-link" href="https://www.instagram.com/dachitatikishvili2/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.334 3.608 1.308.975.975 1.246 2.242 1.308 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.334 2.633-1.308 3.608-.975.975-2.242 1.246-3.608 1.308-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.334-3.608-1.308-.975-.975-1.246-2.242-1.308-3.608C2.175 15.584 2.163 15.204 2.163 12s.012-3.584.07-4.85c.062-1.366.334-2.633 1.308-3.608.975-.975 2.242-1.246 3.608-1.308C8.416 2.175 8.796 2.163 12 2.163zm0-2.163C8.741 0 8.332.014 7.052.072 5.197.157 3.355.673 2.014 2.014.673 3.355.157 5.197.072 7.052.014 8.332 0 8.741 0 12c0 3.259.014 3.668.072 4.948.085 1.855.601 3.697 1.942 5.038 1.341 1.341 3.183 1.857 5.038 1.942C8.332 23.986 8.741 24 12 24s3.668-.014 4.948-.072c1.855-.085 3.697-.601 5.038-1.942 1.341-1.341 1.857-3.183 1.942-5.038.058-1.28.072-1.689.072-4.948 0-3.259-.014-3.668-.072-4.948-.085-1.855-.601-3.697-1.942-5.038C20.645.673 18.803.157 16.948.072 15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" />
+            </svg>
+            @dachitatikishvili2
+          </a>
+        </div>
+      </div>
+
+      <!-- QVATELA -->
+      <div class="runner-card purple-card reveal delay-2">
+        <div class="card-top">
+          <img src="images%20and%20videos/qvatela..jpg" alt="Qvatela" style="object-position: center 25%;" />
+          <div class="card-accent"></div>
+        </div>
+        <div class="card-body">
+          <h3 class="card-name">QVATELA</h3>
+          <p class="card-role">SPEED RIVAL • VENT HUNTER</p>
+          <div class="trait-tags">
+            <span class="tag">⚡ Ultra Speed</span>
+            <span class="tag">💨 Vent Pro</span>
+            <span class="tag">🆚 Dachi-ს Rival</span>
+            <span class="tag">🎯 Pinpoint Escape</span>
+          </div>
+          <p style="margin-top:1rem; color:rgba(255,255,255,0.55); font-size:0.95rem; line-height:1.6;">
+            დაჩის სიჩქარის ტოლი. vent-ებში ისეთივე სწრაფი, ორივე ერთ დროს სხვა მხარეს ჩნდება. ერთმანეთის სრული
+            საპირისპირო.
+          </p>
+          <a class="insta-link" href="https://www.instagram.com/luka_qvateladze/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.334 3.608 1.308.975.975 1.246 2.242 1.308 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.334 2.633-1.308 3.608-.975.975-2.242 1.246-3.608 1.308-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.334-3.608-1.308-.975-.975-1.246-2.242-1.308-3.608C2.175 15.584 2.163 15.204 2.163 12s.012-3.584.07-4.85c.062-1.366.334-2.633 1.308-3.608.975-.975 2.242-1.246 3.608-1.308C8.416 2.175 8.796 2.163 12 2.163zm0-2.163C8.741 0 8.332.014 7.052.072 5.197.157 3.355.673 2.014 2.014.673 3.355.157 5.197.072 7.052.014 8.332 0 8.741 0 12c0 3.259.014 3.668.072 4.948.085 1.855.601 3.697 1.942 5.038 1.341 1.341 3.183 1.857 5.038 1.942C8.332 23.986 8.741 24 12 24s3.668-.014 4.948-.072c1.855-.085 3.697-.601 5.038-1.942 1.341-1.341 1.857-3.183 1.942-5.038.058-1.28.072-1.689.072-4.948 0-3.259-.014-3.668-.072-4.948-.085-1.855-.601-3.697-1.942-5.038C20.645.673 18.803.157 16.948.072 15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" />
+            </svg>
+            @luka_qvateladze
+          </a>
+        </div>
+      </div>
+
+      <!-- TABUKA -->
+      <div class="runner-card orange-card reveal delay-3">
+        <div class="card-top">
+          <img src="images%20and%20videos/tabuka..jpg" alt="Tabuka" class="pos-middle" />
+          <div class="card-accent"></div>
+        </div>
+        <div class="card-body">
+          <h3 class="card-name">TABUKA</h3>
+          <p class="card-role">THE LAST ONE • LOST SOUL</p>
+          <div class="trait-tags">
+            <span class="tag">🐢 Slow AF</span>
+            <span class="tag">😭 Always Last</span>
+            <span class="tag">🤡 პიდარასტი</span>
+            <span class="tag">💀 Easy Catch</span>
+          </div>
+          <p style="margin-top:1rem; color:rgba(255,255,255,0.55); font-size:0.95rem; line-height:1.6;">
+            ცოტათი ჩამორჩენილია. ყველაზე ხშირად Buba-ს ადვილი მსხვერპლი ხდება.
+          </p>
+          <a class="insta-link" href="https://www.instagram.com/iratabuka20" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.334 3.608 1.308.975.975 1.246 2.242 1.308 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.334 2.633-1.308 3.608-.975.975-2.242 1.246-3.608 1.308-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.334-3.608-1.308-.975-.975-1.246-2.242-1.308-3.608C2.175 15.584 2.163 15.204 2.163 12s.012-3.584.07-4.85c.062-1.366.334-2.633 1.308-3.608.975-.975 2.242-1.246 3.608-1.308C8.416 2.175 8.796 2.163 12 2.163zm0-2.163C8.741 0 8.332.014 7.052.072 5.197.157 3.355.673 2.014 2.014.673 3.355.157 5.197.072 7.052.014 8.332 0 8.741 0 12c0 3.259.014 3.668.072 4.948.085 1.855.601 3.697 1.942 5.038 1.341 1.341 3.183 1.857 5.038 1.942C8.332 23.986 8.741 24 12 24s3.668-.014 4.948-.072c1.855-.085 3.697-.601 5.038-1.942 1.341-1.341 1.857-3.183 1.942-5.038.058-1.28.072-1.689.072-4.948 0-3.259-.014-3.668-.072-4.948-.085-1.855-.601-3.697-1.942-5.038C20.645.673 18.803.157 16.948.072 15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" />
+            </svg>
+            @iratabuka20
+          </a>
+        </div>
+      </div>
+  </section>
+
+  <!-- ══ VIDEO SECTION ══ -->
+  <section id="video-section" class="section">
+    <h2 class="section-title reveal">🎬 HIGHLIGHTS</h2>
+
+    <div style="max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 4.5rem;">
+      <!-- Qvatela -->
+      <div class="reveal">
+        <h3
+          style="color: var(--purple); font-size: 1.4rem; margin-bottom: 1.2rem; text-shadow: 0 0 15px #a855f755; font-family: 'Noto Serif Georgian', 'Orbitron', sans-serif;">
+          როგორ იხსენებს ქვათელა თავის საშიშ და სასტიკ პრაიმს
+        </h3>
+        <div class="video-wrap custom-player-container paused" id="player-container"
+          style="box-shadow: 0 0 60px rgba(168,85,247,0.15); border-color: rgba(168,85,247,0.3);">
+          <video id="custom-video" src="images%20and%20videos/ქვატელა სქერი.mp4" playsinline></video>
+
+          <div class="center-play" id="center-play-btn">
+            <svg viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z" fill="currentColor" />
+            </svg>
+          </div>
+
+          <div class="ftf-controls">
+            <button class="ftf-btn" id="play-pause-btn">
+              <svg id="icon-play" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" fill="currentColor" />
+              </svg>
+              <svg id="icon-pause" viewBox="0 0 24 24" style="display:none;">
+                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" fill="currentColor" />
+              </svg>
+            </button>
+
+            <div class="ftf-progress-wrap" id="progress-container">
+              <div class="ftf-progress-bar" id="progress-bar"></div>
+            </div>
+
+            <div class="ftf-time" id="time-display">0:00 / 0:00</div>
+
+            <button class="ftf-btn" id="mute-btn">
+              <svg id="icon-vol" viewBox="0 0 24 24">
+                <path
+                  d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"
+                  fill="currentColor" />
+              </svg>
+              <svg id="icon-mute" viewBox="0 0 24 24" style="display:none;">
+                <path
+                  d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"
+                  fill="currentColor" />
+              </svg>
+            </button>
+            <div class="ftf-volume-wrap">
+              <input class="ftf-volume" id="volume-slider" type="range" min="0" max="1" step="0.02" value="1" />
+            </div>
+
+            <button class="ftf-btn" id="full-btn">
+              <svg viewBox="0 0 24 24">
+                <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"
+                  fill="currentColor" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Video Description -->
+        <div
+          style="margin-top: 1.5rem; background: rgba(168,85,247,0.05); border-left: 3px solid var(--purple); padding: 1rem; border-radius: 0 8px 8px 0;">
+          <p
+            style="color: var(--purple); font-family: 'Orbitron', sans-serif; font-size: 0.85rem; letter-spacing: 0.15em; margin-bottom: 0.5rem; font-weight: 700;">
+            SYSTEM LOG // ARCHIVED FOOTAGE</p>
+          <p
+            style="color: rgba(255,255,255,0.7); font-family: 'Rajdhani', sans-serif; font-size: 0.95rem; line-height: 1.6;">
+            <strong>აღწერა:</strong> ამ რელიკვიურ კადრებში კარგად ჩანს <b>Qvatela</b>-ს "ჩუმი ჰაკერის" უნიკალური სტილი
+            მის პრაიმში. ის ოსტატურად იყენებს სივრცეს, მალავს კვალს და ზუსტად იცის წამების სიზუსტით თუ როდის უნდა
+            შეაჩეროს ჰაკვა, რომ "The Beast" შეცდომაში შეიყვანოს. ნამდვილი საშიში სტრატეგია, რომელსაც დღეს მხოლოდ
+            ლეგენდებში იხსენებენ.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Coming Soon Grid -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem;">
+        <!-- Dachi -->
+        <div class="reveal delay-1">
+          <h3
+            style="color: var(--cyan); font-size: 1.25rem; font-family: 'Orbitron', 'Noto Serif Georgian', sans-serif; margin-bottom: 1rem; text-shadow: 0 0 15px var(--cyan-glow);">
+            DACHI - CUMMING SOON
+          </h3>
+          <div class="video-wrap"
+            style="aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; background: rgba(0,255,238,0.03); border: 2px dashed rgba(0,255,238,0.2); box-shadow: none;">
+            <span
+              style="font-size: 1.2rem; font-family: 'Orbitron', sans-serif; letter-spacing: 0.15em; color: rgba(255,255,255,0.3);">COMING
+              SOON</span>
+          </div>
+        </div>
+
+        <!-- Tabuka -->
+        <div class="reveal delay-2">
+          <h3
+            style="color: #ffaa00; font-size: 1.25rem; font-family: 'Orbitron', 'Noto Serif Georgian', sans-serif; margin-bottom: 1rem; text-shadow: 0 0 15px rgba(255,160,0,0.3);">
+            TABUKA - COMING SOON
+          </h3>
+          <div class="video-wrap"
+            style="aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; background: rgba(255,160,0,0.03); border: 2px dashed rgba(255,160,0,0.2); box-shadow: none;">
+            <span
+              style="font-size: 1.2rem; font-family: 'Orbitron', sans-serif; letter-spacing: 0.15em; color: rgba(255,255,255,0.3);">COMING
+              SOON</span>
+          </div>
+        </div>
+
+        <!-- Buba -->
+        <div class="reveal delay-3">
+          <h3
+            style="color: var(--red); font-size: 1.25rem; font-family: 'Orbitron', 'Noto Serif Georgian', sans-serif; margin-bottom: 1rem; text-shadow: 0 0 15px var(--red-glow);">
+            BUBA - COMING SOON
+          </h3>
+          <div class="video-wrap"
+            style="aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; background: rgba(255,26,26,0.03); border: 2px dashed rgba(255,26,26,0.2); box-shadow: none;">
+            <span
+              style="font-size: 1.2rem; font-family: 'Orbitron', sans-serif; letter-spacing: 0.15em; color: rgba(255,255,255,0.3);">COMING
+              SOON</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ მოგონებები ══ -->
+  <section id="memories" class="section"
+    style="background: radial-gradient(ellipse at center, rgba(0,255,238,0.04) 0%, transparent 70%);">
+    <h2 class="section-title reveal">📼 მოგონებები</h2>
+    <div style="max-width: 900px; margin: 0 auto;">
+      <div class="reveal">
+        <h3
+          style="color: var(--cyan); font-size: 1.4rem; margin-bottom: 1.2rem; text-shadow: 0 0 15px var(--cyan-glow); font-family: 'Noto Serif Georgian', 'Orbitron', sans-serif;">
+          ბიჩები — Gang in Action
+        </h3>
+        <div class="video-wrap custom-player-container paused" id="player-container-dachi"
+          style="box-shadow: 0 0 60px rgba(0,255,238,0.15); border-color: rgba(0,255,238,0.3);">
+          <video id="dachi-video" src="images%20and%20videos/dachors%20in%20asors.mp4" playsinline></video>
+
+          <div class="center-play" id="center-play-dachi">
+            <svg viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z" fill="currentColor" />
+            </svg>
+          </div>
+
+          <div class="ftf-controls"
+            style="border-top-color: var(--cyan); box-shadow: 0 -10px 30px rgba(0,255,238,0.2);">
+            <button class="ftf-btn" id="play-pause-dachi" style="color: var(--cyan);">
+              <svg id="dachi-icon-play" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" fill="currentColor" />
+              </svg>
+              <svg id="dachi-icon-pause" viewBox="0 0 24 24" style="display:none;">
+                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" fill="currentColor" />
+              </svg>
+            </button>
+            <div class="ftf-progress-wrap" id="dachi-progress-container" style="border-color: rgba(0,255,238,0.4);">
+              <div class="ftf-progress-bar" id="dachi-progress-bar"
+                style="background: repeating-linear-gradient(-45deg, var(--cyan), var(--cyan) 10px, #00ccbb 10px, #00ccbb 20px); box-shadow: 0 0 10px var(--cyan);">
+              </div>
+            </div>
+            <div class="ftf-time" id="dachi-time-display" style="color: var(--cyan); text-shadow: 0 0 5px var(--cyan);">
+              0:00 / 0:00</div>
+            <button class="ftf-btn" id="dachi-mute-btn">
+              <svg id="dachi-icon-vol" viewBox="0 0 24 24">
+                <path
+                  d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"
+                  fill="currentColor" />
+              </svg>
+              <svg id="dachi-icon-mute" viewBox="0 0 24 24" style="display:none;">
+                <path
+                  d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"
+                  fill="currentColor" />
+              </svg>
+            </button>
+            <div class="ftf-volume-wrap">
+              <input class="ftf-volume" id="dachi-volume-slider" type="range" min="0" max="1" step="0.02" value="1" />
+            </div>
+            <button class="ftf-btn" id="dachi-full-btn">
+              <svg viewBox="0 0 24 24">
+                <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"
+                  fill="currentColor" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div
+          style="margin-top: 1.5rem; background: rgba(0,255,238,0.05); border-left: 3px solid var(--cyan); padding: 1rem; border-radius: 0 8px 8px 0;">
+          <p
+            style="color: var(--cyan); font-family: 'Orbitron', sans-serif; font-size: 0.85rem; letter-spacing: 0.15em; margin-bottom: 0.5rem; font-weight: 700;">
+            SYSTEM LOG // ARCHIVED FOOTAGE</p>
+          <p
+            style="color: rgba(255,255,255,0.7); font-family: 'Rajdhani', sans-serif; font-size: 0.95rem; line-height: 1.6;">
+            <strong>მოგონება:</strong> ბიჩების ერთობლივი session — ისტორია, განცდა, სიცილი. ნამდვილი მომენტები, რომლებიც
+            სამუდამოდ ინახება.
+          </p>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer>
+    <p>ბრილიანტები &mdash; <span>Flee The Facility</span> &mdash; 2026</p>
+    <p style="margin-top:0.4rem; font-size:0.75rem;">Buba 👹 &nbsp;|&nbsp; Dachi ⚡ &nbsp;|&nbsp; Qvatela ⚡ &nbsp;|&nbsp;
+      Tabuka 🤡</p>
+  </footer>
+
+  <script>
+    // ── PARTICLES ──
+    const canvas = document.getElementById('particles-canvas');
+    const ctx = canvas.getContext('2d');
+    let W, H, particles = [];
+
+    function resize() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    const COLORS = ['#00ffee', '#ff1a1a', '#a855f7', '#ffffff'];
+
+    function makeParticle() {
+      return {
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: Math.random() * 1.5 + 0.3,
+        dx: (Math.random() - 0.5) * 0.3,
+        dy: (Math.random() - 0.5) * 0.3,
+        color: COLORS[Math.floor(Math.random() * COLORS.length)],
+        alpha: Math.random() * 0.6 + 0.2,
+      };
+    }
+
+    for (let i = 0; i < 140; i++) particles.push(makeParticle());
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, W, H);
+      particles.forEach(p => {
+        p.x += p.dx; p.y += p.dy;
+        if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+        if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = p.alpha;
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    // ── SCROLL REVEAL ──
+    const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    reveals.forEach(el => observer.observe(el));
+
+    // ── PARALLAX HERO VIDEO ──
+    const heroVideo = document.getElementById('hero-video');
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      heroVideo.style.transform = `translateY(${scrollY * 0.4}px)`;
+    }, { passive: true });
+
+    // ── CUSTOM VIDEO PLAYER LOGIC ──
+    const customVideo = document.getElementById('custom-video');
+    const playerContainer = document.getElementById('player-container');
+    const playBtn = document.getElementById('play-pause-btn');
+    const centerPlayBtn = document.getElementById('center-play-btn');
+    const iconPlay = document.getElementById('icon-play');
+    const iconPause = document.getElementById('icon-pause');
+    const progressContainer = document.getElementById('progress-container');
+    const progressBar = document.getElementById('progress-bar');
+    const timeDisplay = document.getElementById('time-display');
+    const muteBtn = document.getElementById('mute-btn');
+    const iconVol = document.getElementById('icon-vol');
+    const iconMute = document.getElementById('icon-mute');
+    const fullBtn = document.getElementById('full-btn');
+
+    function togglePlay() {
+      if (customVideo.paused) {
+        customVideo.play();
+        playerContainer.classList.remove('paused');
+        playerContainer.classList.add('playing');
+        iconPlay.style.display = 'none';
+        iconPause.style.display = 'block';
+      } else {
+        customVideo.pause();
+        playerContainer.classList.add('paused');
+        playerContainer.classList.remove('playing');
+        iconPlay.style.display = 'block';
+        iconPause.style.display = 'none';
+      }
+    }
+
+    playBtn.addEventListener('click', togglePlay);
+    centerPlayBtn.addEventListener('click', togglePlay);
+    customVideo.addEventListener('click', togglePlay);
+
+    function formatTime(seconds) {
+      if (isNaN(seconds)) return '0:00';
+      const m = Math.floor(seconds / 60);
+      const s = Math.floor(seconds % 60);
+      return m + ':' + (s < 10 ? '0' : '') + s;
+    }
+
+    customVideo.addEventListener('timeupdate', () => {
+      const percent = (customVideo.currentTime / customVideo.duration) * 100 || 0;
+      progressBar.style.width = `${percent}%`;
+      timeDisplay.textContent = `${formatTime(customVideo.currentTime)} / ${formatTime(customVideo.duration)}`;
+    });
+
+    customVideo.addEventListener('loadedmetadata', () => {
+      timeDisplay.textContent = `0:00 / ${formatTime(customVideo.duration)}`;
+    });
+
+    progressContainer.addEventListener('click', (e) => {
+      const rect = progressContainer.getBoundingClientRect();
+      const pos = (e.clientX - rect.left) / rect.width;
+      customVideo.currentTime = pos * customVideo.duration;
+    });
+
+    muteBtn.addEventListener('click', () => {
+      customVideo.muted = !customVideo.muted;
+      if (customVideo.muted) {
+        iconVol.style.display = 'none';
+        iconMute.style.display = 'block';
+      } else {
+        iconVol.style.display = 'block';
+        iconMute.style.display = 'none';
+      }
+    });
+
+    fullBtn.addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        if (playerContainer.requestFullscreen) playerContainer.requestFullscreen();
+        else if (playerContainer.webkitRequestFullscreen) playerContainer.webkitRequestFullscreen();
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen();
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      }
+    });
+
+    // Qvatela Volume Slider
+    const volumeSlider = document.getElementById('volume-slider');
+    volumeSlider.addEventListener('input', () => {
+      customVideo.volume = volumeSlider.value;
+      if (parseFloat(volumeSlider.value) === 0) {
+        customVideo.muted = true;
+        iconVol.style.display = 'none';
+        iconMute.style.display = 'block';
+      } else {
+        customVideo.muted = false;
+        iconVol.style.display = 'block';
+        iconMute.style.display = 'none';
+      }
+    });
+    muteBtn.addEventListener('click', () => {
+      customVideo.muted = !customVideo.muted;
+      if (customVideo.muted) {
+        iconVol.style.display = 'none';
+        iconMute.style.display = 'block';
+        volumeSlider.value = 0;
+      } else {
+        iconVol.style.display = 'block';
+        iconMute.style.display = 'none';
+        volumeSlider.value = customVideo.volume || 1;
+      }
+    });
+
+    // ── DACHI VIDEO PLAYER ──
+    const dachiVideo = document.getElementById('dachi-video');
+    const dachiContainer = document.getElementById('player-container-dachi');
+    const dachiPlayBtn = document.getElementById('play-pause-dachi');
+    const dachiCenterBtn = document.getElementById('center-play-dachi');
+    const dachiIconPlay = document.getElementById('dachi-icon-play');
+    const dachiIconPause = document.getElementById('dachi-icon-pause');
+    const dachiProgressContainer = document.getElementById('dachi-progress-container');
+    const dachiProgressBar = document.getElementById('dachi-progress-bar');
+    const dachiTimeDisplay = document.getElementById('dachi-time-display');
+    const dachiMuteBtn = document.getElementById('dachi-mute-btn');
+    const dachiIconVol = document.getElementById('dachi-icon-vol');
+    const dachiIconMuteEl = document.getElementById('dachi-icon-mute');
+    const dachiFullBtn = document.getElementById('dachi-full-btn');
+
+    function toggleDachi() {
+      if (dachiVideo.paused) {
+        dachiVideo.play();
+        dachiContainer.classList.remove('paused');
+        dachiContainer.classList.add('playing');
+        dachiIconPlay.style.display = 'none';
+        dachiIconPause.style.display = 'block';
+      } else {
+        dachiVideo.pause();
+        dachiContainer.classList.add('paused');
+        dachiContainer.classList.remove('playing');
+        dachiIconPlay.style.display = 'block';
+        dachiIconPause.style.display = 'none';
+      }
+    }
+
+    dachiPlayBtn.addEventListener('click', toggleDachi);
+    dachiCenterBtn.addEventListener('click', toggleDachi);
+    dachiVideo.addEventListener('click', toggleDachi);
+
+    dachiVideo.addEventListener('timeupdate', () => {
+      const percent = (dachiVideo.currentTime / dachiVideo.duration) * 100 || 0;
+      dachiProgressBar.style.width = `${percent}%`;
+      dachiTimeDisplay.textContent = `${formatTime(dachiVideo.currentTime)} / ${formatTime(dachiVideo.duration)}`;
+    });
+
+    dachiVideo.addEventListener('loadedmetadata', () => {
+      dachiTimeDisplay.textContent = `0:00 / ${formatTime(dachiVideo.duration)}`;
+    });
+
+    dachiProgressContainer.addEventListener('click', (e) => {
+      const rect = dachiProgressContainer.getBoundingClientRect();
+      const pos = (e.clientX - rect.left) / rect.width;
+      dachiVideo.currentTime = pos * dachiVideo.duration;
+    });
+
+    dachiMuteBtn.addEventListener('click', () => {
+      dachiVideo.muted = !dachiVideo.muted;
+      if (dachiVideo.muted) {
+        dachiIconVol.style.display = 'none';
+        dachiIconMuteEl.style.display = 'block';
+      } else {
+        dachiIconVol.style.display = 'block';
+        dachiIconMuteEl.style.display = 'none';
+      }
+    });
+
+    dachiFullBtn.addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        if (dachiContainer.requestFullscreen) dachiContainer.requestFullscreen();
+        else if (dachiContainer.webkitRequestFullscreen) dachiContainer.webkitRequestFullscreen();
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen();
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      }
+    });
+
+    // Dachi Volume Slider
+    const dachiVolumeSlider = document.getElementById('dachi-volume-slider');
+    dachiVolumeSlider.addEventListener('input', () => {
+      dachiVideo.volume = dachiVolumeSlider.value;
+      if (parseFloat(dachiVolumeSlider.value) === 0) {
+        dachiVideo.muted = true;
+        dachiIconVol.style.display = 'none';
+        dachiIconMuteEl.style.display = 'block';
+      } else {
+        dachiVideo.muted = false;
+        dachiIconVol.style.display = 'block';
+        dachiIconMuteEl.style.display = 'none';
+      }
+    });
+    dachiMuteBtn.addEventListener('click', () => {
+      dachiVideo.muted = !dachiVideo.muted;
+      if (dachiVideo.muted) {
+        dachiIconVol.style.display = 'none';
+        dachiIconMuteEl.style.display = 'block';
+        dachiVolumeSlider.value = 0;
+      } else {
+        dachiIconVol.style.display = 'block';
+        dachiIconMuteEl.style.display = 'none';
+        dachiVolumeSlider.value = dachiVideo.volume || 1;
+      }
+    });
+  </script>
+
+  <!-- ── THREE.JS FOR CHRISTMAS HAMMERS ── -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    (function () {
+      const canvas = document.getElementById('hammers-canvas');
+      if (!canvas || typeof THREE === 'undefined') return;
+
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(window.devicePixelRatio);
+
+      const scene = new THREE.Scene();
+
+      const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+      camera.position.z = 12;
+
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
+      scene.add(ambientLight);
+      const dirLight = new THREE.DirectionalLight(0xffffff, 0.8);
+      dirLight.position.set(5, 10, 5);
+      scene.add(dirLight);
+      const redLight = new THREE.DirectionalLight(0xff0000, 0.4);
+      redLight.position.set(-5, -5, 5);
+      scene.add(redLight);
+      const cyanLight = new THREE.DirectionalLight(0x00ffee, 0.3);
+      cyanLight.position.set(5, -5, -5);
+      scene.add(cyanLight);
+
+      const hammers = [];
+
+      function createFestiveHammer() {
+        const group = new THREE.Group();
+
+        const isCandyCane = Math.random() > 0.5;
+
+        const handleGeo = new THREE.BoxGeometry(0.12, 1.4, 0.12);
+        const handleMat = new THREE.MeshStandardMaterial({
+          color: isCandyCane ? 0xffffff : 0x118c29,
+          roughness: 0.5
+        });
+        const handle = new THREE.Mesh(handleGeo, handleMat);
+
+        if (isCandyCane) {
+          for (let i = -0.5; i <= 0.5; i += 0.2) {
+            const stripeGeo = new THREE.BoxGeometry(0.125, 0.1, 0.125);
+            const stripeMat = new THREE.MeshStandardMaterial({ color: 0xcc0000 });
+            const stripe = new THREE.Mesh(stripeGeo, stripeMat);
+            stripe.position.y = i;
+            stripe.rotation.y = Math.PI / 4;
+            handle.add(stripe);
+          }
+        }
+
+        const headGroup = new THREE.Group();
+        headGroup.position.y = 0.6; // Top of handle
+
+        // Hammer Head (Present box style)
+        const headGeo = new THREE.BoxGeometry(0.7, 0.4, 0.4);
+        const headMat = new THREE.MeshStandardMaterial({ color: isCandyCane ? 0xcc0000 : 0xaa0000, roughness: 0.4 });
+        const head = new THREE.Mesh(headGeo, headMat);
+        headGroup.add(head);
+
+        // Gold/Green Ribbon around head
+        const ribbonGeo1 = new THREE.BoxGeometry(0.2, 0.42, 0.42);
+        const ribbonMat = new THREE.MeshStandardMaterial({ color: isCandyCane ? 0x228B22 : 0xffd700, roughness: 0.2, metalness: 0.7 });
+        const ribbon1 = new THREE.Mesh(ribbonGeo1, ribbonMat);
+        headGroup.add(ribbon1);
+
+        const ribbonGeo2 = new THREE.BoxGeometry(0.72, 0.15, 0.42);
+        const ribbon2 = new THREE.Mesh(ribbonGeo2, ribbonMat);
+        headGroup.add(ribbon2);
+
+        group.add(handle);
+        group.add(headGroup);
+
+        if (Math.random() > 0.6) {
+          const pointLight = new THREE.PointLight(isCandyCane ? 0xff0000 : 0x00ff00, 0.5, 3);
+          pointLight.position.y = 0.6;
+          group.add(pointLight);
+        }
+
+        return group;
+      }
+
+      const numHammers = window.innerWidth > 768 ? 25 : 12;
+      for (let i = 0; i < numHammers; i++) {
+        const hammer = createFestiveHammer();
+        hammer.position.x = (Math.random() - 0.5) * 25;
+        hammer.position.y = (Math.random() - 0.5) * 30;
+        hammer.position.z = (Math.random() - 0.5) * 15 - 5;
+
+        hammer.rotation.x = Math.random() * Math.PI;
+        hammer.rotation.y = Math.random() * Math.PI;
+        hammer.rotation.z = Math.random() * Math.PI;
+
+        const scale = Math.random() * 0.4 + 0.3;
+        hammer.scale.set(scale, scale, scale);
+
+        hammer.userData = {
+          rx: (Math.random() - 0.5) * 0.03,
+          ry: (Math.random() - 0.5) * 0.03,
+          rz: (Math.random() - 0.5) * 0.03,
+          dy: (Math.random() * 0.015) + 0.005,
+          dx: (Math.random() - 0.5) * 0.01
+        };
+
+        scene.add(hammer);
+        hammers.push(hammer);
+      }
+
+      let mouseX = 0;
+      document.addEventListener('mousemove', (e) => {
+        mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+      });
+
+      function render() {
+        requestAnimationFrame(render);
+
+        const time = Date.now() * 0.001;
+
+        camera.position.x += (mouseX * 2 - camera.position.x) * 0.05;
+        camera.lookAt(scene.position);
+
+        hammers.forEach((h, index) => {
+          h.rotation.x += h.userData.rx;
+          h.rotation.y += h.userData.ry;
+          h.rotation.z += h.userData.rz;
+
+          h.position.y += h.userData.dy;
+          h.position.x += h.userData.dx + Math.sin(time + index) * 0.003;
+
+          if (h.position.y > 15) {
+            h.position.y = -15;
+            h.position.x = (Math.random() - 0.5) * 25;
+          }
+        });
+
+        renderer.render(scene, camera);
+      }
+      render();
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+    })();
+  </script>
+
+  <!-- ── TRIM HTML UTILITY (replaces trim_html.ps1 / trim_html.py) ── -->
+  <!-- Usage: open browser console and call trimAndDownloadHTML() -->
+  <script>
+    /**
+     * trimAndDownloadHTML()
+     *
+     * Equivalent to trim_html.ps1 / trim_html.py:
+     *  - Takes the current page's full HTML source
+     *  - Finds the LAST occurrence of </html>
+     *  - Strips everything after it
+     *  - Triggers a download of the cleaned index.html
+     *
+     * Run from the browser console:
+     *   trimAndDownloadHTML();
+     */
+    function trimAndDownloadHTML() {
+      const tag = '</html>';
+      const raw = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const idx = raw.lastIndexOf(tag);
+      if (idx < 0) {
+        console.warn('[trimHTML] No closing </html> tag found!');
+        return;
+      }
+      const clean = raw.substring(0, idx + tag.length);
+      const trimmed = raw.length - clean.length;
+      const blob = new Blob([clean], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      console.log(`[trimHTML] Done. Removed ${trimmed} chars of garbage. File downloaded as index.html.`);
+    }
+  </script>
+</body>
+
+</html>
